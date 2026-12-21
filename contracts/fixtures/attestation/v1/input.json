@@ -1,0 +1,30 @@
+{
+  "contract": "pik.correction.v1",
+  "current": {
+    "event_id": "4bb072bf-2e98-4ff2-a472-77bfdc007a33",
+    "revision_no": 1,
+    "assertion_id": "7f6c30aa-afd7-434e-9190-1f12f21f9501",
+    "predicate": "occurrence",
+    "value": {
+      "kind": "DAY",
+      "date": "2026-11-11"
+    }
+  },
+  "candidate": {
+    "event_id": "4bb072bf-2e98-4ff2-a472-77bfdc007a33",
+    "assertion_id": "bd614811-fbbc-4e8d-a909-c4eb1cf48e4d",
+    "predicate": "occurrence",
+    "value": {
+      "kind": "DAY",
+      "date": "2026-11-12"
+    },
+    "source_record_id": "8b0dc92f-4d62-4190-977f-752f705a2328"
+  },
+  "decision": {
+    "expected_revision_no": 1,
+    "case_id": "9536b3f2-4c1d-427f-83cd-95c52c53acc0",
+    "action": "ACCEPT_CANDIDATE",
+    "selected_assertion_id": "bd614811-fbbc-4e8d-a909-c4eb1cf48e4d",
+    "reason": "SOURCE_REVIEW"
+  }
+}

@@ -1,0 +1,15 @@
+case = "PIS-R1-ATTESTATION-01"
+profile = "attestation.lab.v1"
+rules = "pik.rules.e1.1"
+contract = "pik.bridge.v1"
+policy = "owner.lab.v1"
+version = "0.1.0"
+review = "PROPOSED"
+
+[sha256]
+"access.json" = "e52909563256fae51cfa68ed0101c4608c442ec6ab604cbc9cfadb1e59cd232c"
+"info.json" = "00d6288197f7a49291e52ea81487032915835e48300060045da8fc1dc0acc9a4"
+"input.json" = "86c93964e1836da6dfe9817a0829ef37d1975edf41249a998e382888e518f9a1"
+"plan.json" = "a31f68bb4e43a13a1ef17f79ba6e564075a27668e07adc7dd34c9cf5af7c7154"
+"cases11.csv" = "eef68ec2c80997ce384ab4beb79c923f4f00939cbdfada4a1ae36ddf567be059"
+"vectors11.inc" = "6b37986a5a89f18d27203a5057eddc159012c8ddb552551dd46161601643fc6c"

@@ -1,0 +1,15 @@
+{
+  "contract": "pik.bridge.v1",
+  "package_version": "0.1.0",
+  "rules": "pik.rules.e1.1",
+  "policy": "owner.lab.v1",
+  "profile": "attestation.lab.v1",
+  "max_bytes": 65536,
+  "max_depth": 8,
+  "operations": {
+    "match_day": "pik.match_day.v1",
+    "compare_assertions": "pik.compare_assertions.v1",
+    "authorize": "pik.access.v1",
+    "plan_correction": "pik.correction.v1"
+  }
+}

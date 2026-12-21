@@ -1,0 +1,14 @@
+{
+  "contract": "pik.correction.v1",
+  "outcome": "PLAN",
+  "event_id": "4bb072bf-2e98-4ff2-a472-77bfdc007a33",
+  "base_revision_no": 1,
+  "next_revision_no": 2,
+  "selected_assertion_id": "bd614811-fbbc-4e8d-a909-c4eb1cf48e4d",
+  "occurrence": {
+    "kind": "DAY",
+    "date": "2026-11-12"
+  },
+  "resolve_case_id": "9536b3f2-4c1d-427f-83cd-95c52c53acc0",
+  "reason": "SOURCE_REVIEW"
+}

@@ -1,0 +1,32 @@
+{
+  "contract": "pik.access.v1",
+  "policy": "owner.lab.v1",
+  "epoch": 7,
+  "at": 119,
+  "principal_id": "c1aa93ce-2dc3-4930-ae61-b880e34e1479",
+  "space_id": "aef09929-b069-4454-bad7-283a1305a3b8",
+  "role": "OWNER",
+  "account_ok": true,
+  "session_ok": true,
+  "binding_ok": true,
+  "space_ok": true,
+  "purpose": "PERSONAL",
+  "action": "timeline.write",
+  "confirmed": true,
+  "target": {
+    "event_id": "4bb072bf-2e98-4ff2-a472-77bfdc007a33",
+    "space_id": "aef09929-b069-4454-bad7-283a1305a3b8",
+    "eligible": true
+  },
+  "grant": {
+    "id": "aa63c434-2231-43bf-8834-8e840652d0ab",
+    "actor": "c1aa93ce-2dc3-4930-ae61-b880e34e1479",
+    "space_id": "aef09929-b069-4454-bad7-283a1305a3b8",
+    "event_id": "4bb072bf-2e98-4ff2-a472-77bfdc007a33",
+    "action": "timeline.write",
+    "purpose": "PERSONAL",
+    "active": true,
+    "start": 100,
+    "end": 120
+  }
+}

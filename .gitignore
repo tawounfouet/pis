@@ -1,0 +1,33 @@
+# Environnements et caches locaux
+.venv*/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+# Produits de compilation
+target/
+dist/
+build/
+*.whl
+*.so
+*.pyd
+*.dylib
+*.rlib
+# Matériel privé et traces brutes
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.sqlite*
+/.local/
+/data/
+/secrets/
+/experiments/results/raw/
