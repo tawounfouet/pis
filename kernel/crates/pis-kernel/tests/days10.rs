@@ -7,7 +7,8 @@ fn day(s: &str) -> Day {
         parts[0].parse().expect("year"),
         parts[1].parse().expect("month"),
         parts[2].parse().expect("day"),
-    ).expect("fixture")
+    )
+    .expect("fixture")
 }
 
 #[test]

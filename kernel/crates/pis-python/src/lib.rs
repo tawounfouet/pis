@@ -12,8 +12,7 @@ const ACCESS: &str = "pik.access.v1";
 const PLAN: &str = "pik.correction.v1";
 
 fn encode(py: Python<'_>, value: Value) -> PyResult<Bound<'_, PyBytes>> {
-    let buf = serde_json::to_vec(&value)
-        .map_err(|_| PyRuntimeError::new_err("PIK_OUTPUT"))?;
+    let buf = serde_json::to_vec(&value).map_err(|_| PyRuntimeError::new_err("PIK_OUTPUT"))?;
     if buf.len() > strict::MAX {
         return Err(PyRuntimeError::new_err("PIK_OUTPUT"));
     }
@@ -26,12 +25,15 @@ fn encode(py: Python<'_>, value: Value) -> PyResult<Bound<'_, PyBytes>> {
 type Compute = fn(&Value) -> Result<Value, &'static str>;
 
 fn call<'py>(
-    raw: &Bound<'py, PyAny>, expected: &'static str, compute: Compute,
+    raw: &Bound<'py, PyAny>,
+    expected: &'static str,
+    compute: Compute,
 ) -> PyResult<Bound<'py, PyBytes>> {
-    let data = raw.cast_exact::<PyBytes>()
+    let data = raw
+        .cast_exact::<PyBytes>()
         .map_err(|_| PyTypeError::new_err("EXPECTED_BYTES"))?;
-    let dto = strict::decode(data.as_bytes())
-        .ok_or_else(|| PyValueError::new_err("INVALID_INPUT"))?;
+    let dto =
+        strict::decode(data.as_bytes()).ok_or_else(|| PyValueError::new_err("INVALID_INPUT"))?;
     if dto["contract"].as_str() != Some(expected) {
         return Err(PyValueError::new_err("UNSUPPORTED_CONTRACT"));
     }
@@ -45,13 +47,16 @@ mod pis_native {
 
     #[pyfunction]
     fn contract_info(py: Python<'_>) -> PyResult<Bound<'_, PyBytes>> {
-        encode(py, json!({
-            "contract":"pik.bridge.v1", "package_version":env!("CARGO_PKG_VERSION"),
-            "rules":"pik.rules.e1.1", "policy":"owner.lab.v1",
-            "profile":"attestation.lab.v1", "max_bytes":strict::MAX, "max_depth":8,
-            "operations":{"match_day":MATCH, "compare_assertions":COMPARE,
-                          "authorize":ACCESS, "plan_correction":PLAN}
-        }))
+        encode(
+            py,
+            json!({
+                "contract":"pik.bridge.v1", "package_version":env!("CARGO_PKG_VERSION"),
+                "rules":"pik.rules.e1.1", "policy":"owner.lab.v1",
+                "profile":"attestation.lab.v1", "max_bytes":strict::MAX, "max_depth":8,
+                "operations":{"match_day":MATCH, "compare_assertions":COMPARE,
+                              "authorize":ACCESS, "plan_correction":PLAN}
+            }),
+        )
     }
 
     #[pyfunction]

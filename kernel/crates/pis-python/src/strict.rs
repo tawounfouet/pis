@@ -23,7 +23,9 @@ impl<'de> Visitor<'de> for Read {
     }
 
     fn visit_map<M: MapAccess<'de>>(self, mut m: M) -> Result<Value, M::Error> {
-        if self.0 >= 8 { return Err(de::Error::custom("DEPTH")); }
+        if self.0 >= 8 {
+            return Err(de::Error::custom("DEPTH"));
+        }
         let mut obj = Map::new();
         while let Some(k) = m.next_key::<String>()? {
             if !token(&k) || obj.len() >= 16 || obj.contains_key(&k) {
@@ -39,7 +41,9 @@ impl<'de> Visitor<'de> for Read {
     }
 
     fn visit_str<E: de::Error>(self, s: &str) -> Result<Value, E> {
-        if !token(s) { return Err(E::custom("TOKEN")); }
+        if !token(s) {
+            return Err(E::custom("TOKEN"));
+        }
         Ok(Value::String(s.to_owned()))
     }
 
@@ -50,7 +54,9 @@ impl<'de> Visitor<'de> for Read {
 }
 
 pub fn decode(bytes: &[u8]) -> Option<Value> {
-    if bytes.is_empty() || bytes.len() > MAX { return None; }
+    if bytes.is_empty() || bytes.len() > MAX {
+        return None;
+    }
     let mut d = serde_json::Deserializer::from_slice(bytes);
     let obj = Read(0).deserialize(&mut d).ok()?;
     d.end().ok()?;
@@ -62,7 +68,15 @@ mod tests {
     use super::*;
     #[test]
     fn refuses_ambiguous_values() {
-        for token in ["null", "[]", "1.5", "1e0", "-1", "-0", "9223372036854775808"] {
+        for token in [
+            "null",
+            "[]",
+            "1.5",
+            "1e0",
+            "-1",
+            "-0",
+            "9223372036854775808",
+        ] {
             let raw = format!(r#"{{"k":{token}}}"#);
             assert!(decode(raw.as_bytes()).is_none());
         }
@@ -99,8 +113,10 @@ mod boundaries11 {
     #[test]
     fn field_count() {
         for n in [16, 17] {
-            let body = (0..n).map(|i| format!(r#""k{i}":0"#))
-                .collect::<Vec<_>>().join(",");
+            let body = (0..n)
+                .map(|i| format!(r#""k{i}":0"#))
+                .collect::<Vec<_>>()
+                .join(",");
             let raw = format!("{{{body}}}");
             assert_eq!(decode(raw.as_bytes()).is_some(), n == 16);
         }
@@ -110,7 +126,7 @@ mod boundaries11 {
     fn token_length() {
         for n in [0, 1, 128, 129] {
             let s = "x".repeat(n);
-            for raw in [format!(r#"{{"k":"{s}"}}"#),format!(r#"{{"{s}":1}}"#)] {
+            for raw in [format!(r#"{{"k":"{s}"}}"#), format!(r#"{{"{s}":1}}"#)] {
                 assert_eq!(decode(raw.as_bytes()).is_some(), (1..=128).contains(&n));
             }
         }
