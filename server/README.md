@@ -17,11 +17,11 @@ Il faut Python 3.12 et une base PostgreSQL 16 dont l'utilisateur peut créer des
 ```sh
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
-export PIS_DEBUG=1 PIS_DB_HOST=localhost PIS_DB_USER=postgres PIS_DB_PASSWORD=postgres
+export PIS_DEBUG=1 PIS_DB_HOST=localhost PIS_DB_USER=postgres
 python manage.py test
 ```
 
-Sans `PIS_DEBUG=1`, `PIS_SECRET_KEY`, `PIS_RECEIPT_KEY` et `PIS_ALLOWED_HOSTS` sont à définir. Changer `PIS_RECEIPT_KEY` empêche de reconnaître les commandes déjà enregistrées.
+Ajouter `PIS_DB_PASSWORD` si la base demande un mot de passe. Sans `PIS_DEBUG=1`, `PIS_SECRET_KEY`, `PIS_RECEIPT_KEY` et `PIS_ALLOWED_HOSTS` sont à définir. Changer `PIS_RECEIPT_KEY` empêche de reconnaître les commandes déjà enregistrées.
 
 ## API disponible
 
