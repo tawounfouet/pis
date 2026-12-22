@@ -1,6 +1,8 @@
 # PIS - Noyau E1
 
-Ce dépôt de laboratoire reprend le cas synthétique `PIS-R1-ATTESTATION-01`. Alex corrige le jour d’une attestation. Les calculs proposent une réponse. Aucune révision n’est écrite.
+Ce dépôt de laboratoire reprend le cas synthétique `PIS-R1-ATTESTATION-01`. Alex corrige le jour d’une attestation. Les calculs du noyau proposent une réponse, sans écrire de révision.
+
+Le serveur Django de la première version est dans [server/](server/README.md). Il écrit les révisions, avec ses propres essais.
 
 ## Premier essai
 

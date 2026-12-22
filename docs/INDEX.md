@@ -3,6 +3,8 @@
 | Question | Où regarder |
 |---|---|
 | Pourquoi garder les préfixes `pis-` et `pis_` ? | [ADR-0001 - Structure et nommage des composants](adr/0001-structure-et-nommage.md) |
+| Pourquoi un serveur Django ? | [ADR-0002 - Serveur Django pour R1](adr/0002-serveur-django.md) |
+| Où est le serveur ? | [server/README.md](../server/README.md) |
 | Quel résultat attend-on du noyau ? | `contracts/kernel/v1/cases11.csv` et `info.json` |
 | Quels faits Alex fournit-il ? | `contracts/fixtures/attestation/v1/` |
 | Quelle version examine-t-on ? | `experiments/protocols/e1.toml` et PIK-11 §7 |
