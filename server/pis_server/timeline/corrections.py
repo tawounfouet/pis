@@ -20,7 +20,7 @@ REJECTIONS = {
     "STALE_REVISION": "revision_conflict",
     "INVALID_SELECTION": "invalid_selection",
     "NO_VALUE_CHANGE": "no_value_change",
-    "REVISION_LIMIT": "unavailable",
+    "REVISION_LIMIT": "service_unavailable",
 }
 
 
@@ -115,7 +115,7 @@ def correct_life_event(principal_id: UUID, command_id: UUID, command: CorrectLif
             raise Refusal(REJECTIONS[error.code]) from error
         head = EventRevision.objects.get(space_id=space_id, id=event.current_revision_id)
         if now < head.recorded_at or case.case_version >= COUNTER_MAX:
-            raise Refusal("unavailable")  # horloge qui recule ou compteur épuisé
+            raise Refusal("service_unavailable")  # horloge qui recule ou compteur épuisé
 
         successor_id = uuid4()
         _write_successor(head, successor_id, next_no, command.assertion_id, principal_id, now)

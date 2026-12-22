@@ -30,7 +30,7 @@ Ajouter `PIS_DB_PASSWORD` si la base demande un mot de passe. Sans `PIS_DEBUG=1`
 | `GET /api/v2/life-events/{event_id}/cases/{case_id}` | Valeur actuelle, autres choix et versions à renvoyer |
 | `POST /api/v2/life-events/{event_id}/corrections` | Retient une autre valeur et crée la révision suivante |
 
-La correction demande un en-tête `Idempotency-Key` (UUID), gardé identique lors d'un nouvel essai. Un objet absent et un objet interdit donnent la même réponse `404`.
+La correction demande un en-tête `Idempotency-Key` (UUID), gardé identique lors d'un nouvel essai. Un objet absent et un objet interdit donnent la même réponse `404`. Une session absente donne `403 session_required`, une base indisponible `503 service_unavailable`.
 
 ## Pas encore là
 

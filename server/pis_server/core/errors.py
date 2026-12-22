@@ -1,5 +1,6 @@
 STATUS = {
     "invalid_request": 400,
+    "session_required": 403,
     "forbidden": 403,
     "not_found": 404,
     "command_conflict": 409,
@@ -8,7 +9,7 @@ STATUS = {
     "reconciliation_required": 409,
     "invalid_selection": 422,
     "no_value_change": 422,
-    "unavailable": 503,
+    "service_unavailable": 503,
 }
 
 

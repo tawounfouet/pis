@@ -125,7 +125,8 @@ class Api(ScenarioCase):
             self.check(response, 404, "not_found")
 
     def test_session_and_csrf(self):
-        self.check(self.post(client=Client()), 403, "forbidden")
+        self.check(self.post(client=Client()), 403, "session_required")
+        self.check(Client().get(CASE_URL), 403, "session_required")
         strict = Client(enforce_csrf_checks=True)
         strict.force_login(User.objects.get(id=ALEX))
         self.check(self.post(client=strict), 403, "forbidden")
@@ -144,4 +145,4 @@ class Api(ScenarioCase):
 
     def test_database_unavailable(self):
         with patch.object(views, "correct_life_event", side_effect=OperationalError):
-            self.check(self.post(), 503, "unavailable")
+            self.check(self.post(), 503, "service_unavailable")

@@ -76,12 +76,14 @@ def identifier(raw: object) -> UUID:
 
 def exception_handler(error: Exception, context: dict[str, Any]) -> Response | None:
     if isinstance(error, OperationalError):
-        error = Refusal("unavailable")
+        error = Refusal("service_unavailable")
     if isinstance(error, Refusal):
         code, status = error.code, error.status
+    elif isinstance(error, (exceptions.NotAuthenticated, exceptions.AuthenticationFailed)):
+        code, status = "session_required", 403
     elif isinstance(error, exceptions.APIException):
         status = error.status_code
-        code = {401: "forbidden", 403: "forbidden", 404: "not_found"}.get(status, "invalid_request")
+        code = {403: "forbidden", 404: "not_found"}.get(status, "invalid_request")
     else:
         return None
     return Response({"error": code}, status=status)

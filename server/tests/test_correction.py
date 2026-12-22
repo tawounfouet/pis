@@ -156,7 +156,7 @@ class Correction(ScenarioCase):
         )
         support(uid("as_A4"))
         self.now -= timedelta(days=1)
-        self.refused("unavailable", key="cmd3", version=2, chosen=uid("as_A4"), case=case)
+        self.refused("service_unavailable", key="cmd3", version=2, chosen=uid("as_A4"), case=case)
 
     def test_failure_at_each_write(self):
         before = self.snapshot()
