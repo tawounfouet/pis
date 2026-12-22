@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pis-server"
+version = "0.1.0"
+description = "Serveur PIS R1 : modèle Django et parcours attestation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "Django>=5.2.20,<5.3",
+  "djangorestframework>=3.18,<3.19",
+  "psycopg[binary]>=3.3,<3.4",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=2.5,<2.6", "ruff>=0.17,<0.18"]
+
+[tool.setuptools.packages.find]
+include = ["pis_server", "pis_server.*"]
+
+[tool.setuptools.package-data]
+"pis_server.core" = ["sql/*.sql"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["**/migrations/0001_initial.py"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["pis_server/domain"]
