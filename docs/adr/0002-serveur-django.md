@@ -57,9 +57,11 @@ PIS ne peut pas effacer un export déjà copié ailleurs.
 - Une première restauration est essayée dès que PIS stocke des fichiers.
 - Aucune donnée réelle n'entre dans PIS avant que l'export, l'effacement et la restauration soient vérifiés ensemble, et sans l'accord explicite du porteur du projet.
 
-## Encore ouvert
+## Budget
 
-Le temps et le budget disponibles pour construire et maintenir la R1.
+- Une seule personne construit et maintient la R1, à temps partiel. Le travail se découpe en petites étapes, relues et essayées en 30 minutes environ.
+- La R1 ne demande aucun abonnement. Le seul achat possible est un disque externe pour les sauvegardes.
+- Un composant qui demande une surveillance quotidienne est écarté.
 
 ## Réexamen
 
